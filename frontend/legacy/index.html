@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My To-Do List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app">
+    <header class="header">
+      <div class="header-left">
+        <i class="fas fa-check-circle header-icon"></i>
+        <h1>My To-Do List</h1>
+      </div>
+      <div class="header-right">
+        <span class="task-count-badge" id="totalBadge">0</span>
+        <button id="themeToggle" class="icon-btn" title="Toggle theme">
+          <i class="fas fa-moon"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-card">
+
+      <div class="add-task-section">
+        <div class="input-group">
+          <input type="text" id="taskInput" placeholder="What do you need to do?" autofocus>
+          <button id="addBtn" class="btn-primary">
+            <i class="fas fa-plus"></i> Add
+          </button>
+        </div>
+        <div class="task-options">
+          <div class="option-group">
+            <label><i class="fas fa-flag"></i></label>
+            <select id="prioritySelect">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+          <div class="option-group">
+            <label><i class="fas fa-tag"></i></label>
+            <select id="categorySelect">
+              <option value="personal">Personal</option>
+              <option value="work">Work</option>
+              <option value="study">Study</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="option-group">
+            <label><i class="fas fa-calendar-alt"></i></label>
+            <input type="datetime-local" id="dueDateTimeInput">
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="search-wrapper">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" id="searchInput" placeholder="Search tasks...">
+        </div>
+        <button id="sortBtn" class="icon-btn" title="Sort A-Z">
+          <i class="fas fa-sort-alpha-down"></i>
+        </button>
+        <button id="viewToggle" class="icon-btn" title="Toggle view">
+          <i class="fas fa-th-large"></i>
+        </button>
+        <button id="statsBtn" class="icon-btn" title="Task Statistics">
+          <i class="fas fa-chart-pie"></i>
+        </button>
+      </div>
+
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all">All</button>
+        <button class="filter-tab" data-filter="active">Active</button>
+        <button class="filter-tab" data-filter="completed">Completed</button>
+      </div>
+
+      <div class="task-list-wrapper">
+        <ul id="taskList"></ul>
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">
+            <i class="fas fa-clipboard-list"></i>
+          </div>
+          <h3>No tasks yet</h3>
+          <p>Add a task above to get started!</p>
+        </div>
+      </div>
+
+      <div class="footer-stats">
+        <div class="stat-item">
+          <span class="stat-value" id="totalTasks">0</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="pendingTasks">0</span>
+          <span class="stat-label">Active</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="completedTasks">0</span>
+          <span class="stat-label">Done</span>
+        </div>
+      </div>
+
+      <div class="footer-actions">
+        <button id="clearCompletedBtn" class="btn-secondary">
+          <i class="fas fa-check-double"></i> Clear Completed
+        </button>
+        <button id="deleteAllBtn" class="btn-danger">
+          <i class="fas fa-trash-alt"></i> Delete All
+        </button>
+      </div>
+
+      <div class="export-actions">
+        <button id="exportCsvBtn" class="btn-secondary" title="Export as CSV">
+          <i class="fas fa-file-csv"></i> CSV
+        </button>
+        <button id="exportPdfBtn" class="btn-secondary" title="Export as PDF">
+          <i class="fas fa-file-pdf"></i> PDF
+        </button>
+        <button id="exportPrintBtn" class="btn-secondary" title="Print">
+          <i class="fas fa-print"></i> Print
+        </button>
+      </div>
+
+    </main>
+  </div>
+
+  <div id="statsModal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2><i class="fas fa-chart-pie"></i> Task Statistics</h2>
+        <button id="closeStatsBtn" class="icon-btn"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body" id="statsBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

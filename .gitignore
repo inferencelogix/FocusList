@@ -1,0 +1,26 @@
+node_modules
+
+# Environment variables (NEVER commit real secrets)
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env
+
+# Build output
+dist
+build
+
+# Logs
+*.log
+npm-debug.log*
+
+# Uploads
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
